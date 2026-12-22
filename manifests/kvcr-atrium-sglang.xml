@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<manifest>
+  <!--kvcr + atrium on SGLang. Fill in the fetch URL of the internal remote that hosts the kvcr repo (branch below also holds atrium under src/atrium/). Dynamo and aiperf are not pinned here: the runs in docs/results.md used a pip-installed aiperf 0.15.0 and, for router runs, Dynamo with a one-line tp_size removal.-->
+  <remote name="github" fetch="https://github.com/" />
+  <remote name="internal" fetch="INTERNAL_GIT_FETCH_URL" />
+  <default sync-j="4" remote="github" />
+  <project name="hxieustc/kvcr-manifests" path="manifests" revision="refs/heads/harryx/kvcr-atrium-integration-composite-on-sglang" />
+  <project name="hxieustc/kvcr-benchmark" path="kvcr-benchmark" revision="refs/heads/harryx/kvcr-atrium-integration-composite-on-sglang" />
+  <project name="hxieustc/sglang" path="software/sglang" revision="refs/heads/harryx/kvcr-atrium-integration-composite-on-sglang" />
+  <project name="harryx/kvcr" path="software/kvcr" remote="internal" revision="refs/heads/harryx/kvcr-atrium-integration-composite-on-sglang" />
+</manifest>
